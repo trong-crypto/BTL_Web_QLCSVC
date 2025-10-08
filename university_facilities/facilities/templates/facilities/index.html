@@ -1,0 +1,80 @@
+{% extends 'facilities/base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h1 class="mb-4">Quản lý Cơ sở Vật chất</h1>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-3">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Tòa nhà</h5>
+                <p class="card-text display-6">{{ buildings }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Phòng học</h5>
+                <p class="card-text display-6">{{ rooms }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-info mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Thiết bị</h5>
+                <p class="card-text display-6">{{ equipment }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-warning mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Yêu cầu chờ</h5>
+                <p class="card-text display-6">{{ pending_requests }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Truy cập nhanh</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="{% url 'room_list' %}" class="btn btn-outline-primary">Danh sách phòng học</a>
+                    <a href="{% url 'equipment_list' %}" class="btn btn-outline-primary">Danh sách thiết bị</a>
+                    {% if user.is_staff %}
+                    <a href="{% url 'maintenance_list' %}" class="btn btn-outline-primary">Yêu cầu bảo trì</a>
+                    <a href="/admin" class="btn btn-outline-secondary">Trang quản trị</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Thống kê</h5>
+            </div>
+            <div class="card-body">
+                <p>Ứng dụng quản lý cơ sở vật chất giúp theo dõi và bảo trì thiết bị, phòng học trong trường đại học.</p>
+                <ul>
+                    <li>Theo dõi tình trạng thiết bị</li>
+                    <li>Báo cáo sự cố nhanh chóng</li>
+                    <li>Quản lý lịch sử bảo trì</li>
+                    <li>Thống kê và báo cáo</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
